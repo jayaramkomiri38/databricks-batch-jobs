@@ -1,0 +1,29 @@
+# Staging Environment Configuration
+
+application:
+  name: databricks-batch-jobs
+  environment: staging
+
+databricks:
+  workspace_url: https://your-workspace-staging.cloud.databricks.com
+  cluster_id: staging-cluster-id
+  dbfs_mount: /mnt/staging-data
+
+jobs:
+  customer_etl:
+    source_path: /mnt/staging-data/raw/customers
+    output_path: /mnt/staging-data/processed/customers
+    batch_size: 5000
+  
+  product_etl:
+    source_path: /mnt/staging-data/raw/products
+    output_path: /mnt/staging-data/processed/products
+  
+  sales_aggregation:
+    source_path: /mnt/staging-data/processed/sales
+    output_path: /mnt/staging-data/aggregated/sales_daily
+    aggregation_level: daily
+
+logging:
+  level: INFO
+  format: json

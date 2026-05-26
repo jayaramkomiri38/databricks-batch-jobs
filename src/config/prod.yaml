@@ -1,0 +1,29 @@
+# Production Environment Configuration
+
+application:
+  name: databricks-batch-jobs
+  environment: prod
+
+databricks:
+  workspace_url: https://your-workspace-prod.cloud.databricks.com
+  cluster_id: prod-cluster-id
+  dbfs_mount: /mnt/prod-data
+
+jobs:
+  customer_etl:
+    source_path: /mnt/prod-data/raw/customers
+    output_path: /mnt/prod-data/processed/customers
+    batch_size: 10000
+  
+  product_etl:
+    source_path: /mnt/prod-data/raw/products
+    output_path: /mnt/prod-data/processed/products
+  
+  sales_aggregation:
+    source_path: /mnt/prod-data/processed/sales
+    output_path: /mnt/prod-data/aggregated/sales_daily
+    aggregation_level: daily
+
+logging:
+  level: WARNING
+  format: json

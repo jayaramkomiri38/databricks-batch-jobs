@@ -1,0 +1,29 @@
+# Development Environment Configuration
+
+application:
+  name: databricks-batch-jobs
+  environment: dev
+
+databricks:
+  workspace_url: https://your-workspace.cloud.databricks.com
+  cluster_id: your-cluster-id
+  dbfs_mount: /mnt/data
+
+jobs:
+  customer_etl:
+    source_path: /mnt/data/raw/customers
+    output_path: /mnt/data/processed/customers
+    batch_size: 1000
+  
+  product_etl:
+    source_path: /mnt/data/raw/products
+    output_path: /mnt/data/processed/products
+  
+  sales_aggregation:
+    source_path: /mnt/data/processed/sales
+    output_path: /mnt/data/aggregated/sales_daily
+    aggregation_level: daily
+
+logging:
+  level: INFO
+  format: json
